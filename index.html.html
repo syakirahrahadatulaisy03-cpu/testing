@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Selamat Ulang Tahun 🎉</title>
+<style>
+/* Body */
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kartu ucapan */
+.card {
+    position: relative;
+    z-index: 80;
+    background: rgb(197, 93, 147);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: zoomIn 1.2s ease;
+}
+
+h1 {
+    color: #330829;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff1f4c;
+    transform: scale(1.05);
+}
+
+.result {
+    margin-top: 25px;
+    font-size: 20px;
+    color: #333;
+    animation: fadeIn 1s ease;
+}
+
+/* Animasi kartu */
+@keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Kupu-kupu */
+.butterfly {
+    position: absolute;
+    font-size: 32px;
+    animation-name: fly;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    z-index: 10;
+}
+
+@keyframes fly {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); }
+    25% { transform: translateY(75vh) translateX(50px) rotate(15deg); }
+    50% { transform: translateY(50vh) translateX(-30px) rotate(-15deg); }
+    75% { transform: translateY(25vh) translateX(30px) rotate(15deg); }
+    100% { transform: translateY(-20vh) translateX(0px) rotate(0deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1><i>HAI, SEMANGATT YAA✨</i></h1>
+    <input id="nama" placeholder="siapapun itu"><br>
+    <button onclick="ucapan()">Proud of You All</button>
+    <div id="hasil" class="result"></div>
+</div>
+
+<script>
+// Fungsi ucapan
+function ucapan() {
+    let nama = document.getElementById("nama").value;
+    if (!nama) { alert("Syakirah Rahadatulaisy"); return; }
+    document.getElementById("hasil").innerHTML =
+        "Tetap tebarkan kebaikan okayy <b>" + nama + "</b>!<br>" +
+        "Semoga sehat, bahagia, selalu berusaha menjadi orang baik, dan di tahun ini semua impianmu tercapai ✨🎁";
+}
+
+// Tambah kupu-kupu terbang
+for (let i = 0; i < 20; i++) {
+    let k = document.createElement("div");
+    k.className = "butterfly";
+    k.innerHTML = "🦋";
+
+    // Posisi horizontal acak
+    k.style.left = Math.random() * window.innerWidth + "px";
+    // Ukuran acak
+    k.style.fontSize = (24 + Math.random() * 24) + "px";
+    // Durasi animasi acak
+    k.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(k);
+}
+</script>
+
+</body>
+</html>
